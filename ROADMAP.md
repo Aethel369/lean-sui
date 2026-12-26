@@ -20,7 +20,7 @@ Before protocols on top of it are proven end to end:
   with `Spec.exec`; gas as a hypothesis; `lsk verify` driving leansui's `verify-object` for real.
 - Packaging: git dependency in the templates, CI (`build`, `lsk test`, `lsk prove`), prebuilt `lskTool`.
 
-## 2. lean-sui-proofs — proof market (first program)
+## 2. lean-sui-proofs — proof market (v0.1.0: Move + tests, Lean wrapper partial)
 
 A Sui Move package and its Lean wrapper, mirroring `Lean-Client/lean-proofs`:
 
@@ -28,8 +28,9 @@ A Sui Move package and its Lean wrapper, mirroring `Lean-Client/lean-proofs`:
   a deadline and a list of submissions; `create`, `submit`, `accept` (owner pays the author), `refund`.
 - Move unit tests (`sui move test`) for: paying on accept, only the owner accepts, double accept refused, refund
   after deadline, submission after deadline refused.
-- Lean (`Program.lean`): the PTB that funds a bounty (`SplitCoins` + `MoveCall`), the one that accepts
-  (`MoveCall` + `TransferObjects`), and supply conservation from `Kit.splitCoin_ok` / `Kit.transferObject_ok`.
+- Lean (`Program.lean`): done for the `SplitCoins` of the reward (`Program.rewardCoin_ok`: the new coin holds the
+  reward, the gas coin keeps the rest, supply of every coin type unchanged). Pending: modelling `Balance<SUI>`
+  inside the shared object and the `MoveCall` legs (`kit::splitCoin` + `coin::take` opcodes).
 - Then: `Spec` refinement of `accept` (needs the opcode coverage above), a browser page and a checker server.
 
 ## 3. lean-sui-amm
