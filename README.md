@@ -5,7 +5,7 @@ Sui programs written in Lean 4 and proved in Lean 4: the Sui counterpart of [Lea
 | Repo | What it is | State |
 |---|---|---|
 | [lean-sui-kit](https://github.com/Aethel369/lean-sui-kit) | `lsk` CLI, the PTB model (`Kit/`), bytecode-subset refinement (`Spec/`), project templates | v0.2.0 — `lsk devnet`; `Spec` with sub/mul/lt/branches/abort; proofs for `counter::add`, `counter::sub`, a guard |
-| [lean-sui-proofs](https://github.com/Aethel369/lean-sui-proofs) | Proof market on Sui: `proofs::bounty` (shared `Bounty` with `Balance<SUI>` reward, `create`/`submit`/`accept`/`refund`) | v0.1.0 — 10 Move tests, `rewardCoin_ok`, `accept` refinement at model level; devnet: publish/create/submit/accept |
+| [lean-sui-proofs](https://github.com/Aethel369/lean-sui-proofs) | Proof market on Sui: `proofs::bounty` (shared `Bounty` with `Balance<SUI>` reward, `create`/`submit`/`accept`/`refund`) | v0.1.0 — 10 Move tests, `rewardCoin_ok`, `accept` refinement at model level; **testnet**: package `0xbad6ba71…`, create/submit/accept OK (see `DEPLOY.md`) |
 | [lean-sui-amm](https://github.com/Aethel369/lean-sui-amm) | AMM on Sui: `amm::pool` constant-product pool with `LpShare`, swaps, add/remove liquidity | v0.1.0 — 10 Move tests, `swapOut` bounds proved; devnet: publish/create_pool/add_liquidity/swap |
 | [lean-sui-launch](https://github.com/Aethel369/lean-sui-launch) | Presale on Sui: `launch::presale` goal, per-wallet cap, closing time, claim / refund | v0.1.0 — 11 Move tests, accounting model proved; devnet: publish/create/contribute/finalize/claim |
 | lean-sui-client | Sui objects and checkpoints verified in Lean (`verify-object` on [tidedata/leansui](https://github.com/tidedata/leansui) or a fork) | planned |
