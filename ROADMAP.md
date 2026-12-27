@@ -3,7 +3,7 @@
 Mapping of [Lean-Client](https://github.com/Lean-Client)'s repositories to their Sui counterparts and what each
 needs before it is deployable.
 
-## 1. lean-sui-kit (v0.1.0)
+## 1. lean-sui-kit (v0.2.0)
 
 `lsk new|build|test|prove`; PTB model with typed objects, `SplitCoins`/`MergeCoins`/`TransferObjects`/one `MoveCall`
 form proved; `counter::add` refined against `Spec.exec`; the compiled `.mv` checked against the literal program with
@@ -11,23 +11,27 @@ leansui's decoder; axioms limited to `propext`, `Classical.choice`, `Quot.sound`
 
 Still open before protocols on top of it are proven end to end:
 
-- Move coverage: `sub`, `mul`, `div`, `mod`, comparisons, `brTrue`/`brFalse`/`branch`, `pack`/`unpack`, `call`,
-  `vec*`, generics (`Coin<T>`), abort codes; each one a rule of `Spec.exec` plus a `Spec/Decode` mapping.
+- Move coverage: done for `sub`, `mul`, `lt`, `eq`, `not`, `ldTrue`/`ldFalse`, `brTrue`/`brFalse`/`branch`, `abort`
+  (`Spec.MoveVM` v0.2.0, with `sub_exec` and `guard_exec` and `Spec/Decode` mappings). Open: `div`, `mod`, `pack`/
+  `unpack`, `call` (frames), `vec*`, generics (`Coin<T>`), `FreezeRef`.
 - PTB coverage: `Publish`, `Upgrade`, `MakeMoveVec`, multi-object/multi-return `MoveCall`, type arguments,
   chained results, `pure` with BCS bytes.
 - Objects: `UID`, `TxContext`, `share_object`/`freeze_object`, `Receiving`, events, object versions after commit.
-- Execution evidence: the devnet runs of proofs/amm/launch were made by hand (`DEVNET.md`); wiring the same run into
-  `lsk test`, comparing with `Spec.exec`, gas as a hypothesis, and `lsk verify` driving leansui's `verify-object`
-  are open.
+- Execution evidence: `lsk devnet` (v0.2.0) publishes the template project on devnet and compares `lskTool verdict`
+  (the model on `Spec.exec`) with `sui client ptb --dry-run` for `add(7)` and `add(2^64-1)`; the runs of proofs/
+  amm/launch are still by hand (`DEVNET.md`). Open: gas as a hypothesis, `lsk verify` driving leansui's
+  `verify-object`.
 - Packaging: CI (`build`, `lsk test`, `lsk prove`), prebuilt `lskTool`.
 
 ## 2. lean-sui-proofs (v0.1.0)
 
 `proofs::bounty` — shared `Bounty` with a `Balance<SUI>` reward, owner, statement, deadline, submissions;
 `create`, `submit`, `accept`, `refund`. 10 Move unit tests pass. Devnet run: publish, create, submit, accept.
-Lean: `rewardCoin_ok` for the `SplitCoins` of the reward. Open: modelling `Balance<SUI>` inside the shared object,
-the `MoveCall` legs (`coin::take` and the opcode coverage above), `Spec` refinement of `accept`, a browser page and
-a checker server.
+Lean: `rewardCoin_ok` for the `SplitCoins` of the reward, and the refinement of `accept` as a model
+(`Program.accept`, with `accept_post`, abort codes 4/6/5, `accept_twice`, `accept_money`; axioms `propext` only).
+Open for the bytecode level: `Call` frames, typed fields (`Option`, `vector`, `Balance`), `VecLen`/`VecImmBorrow`,
+`Pack`, `FreezeRef`, cross-module specs — the exact inventory is `lean-sui-proofs/REFINEMENT.md`; then a browser page
+and a checker server.
 
 ## 3. lean-sui-amm (v0.1.0)
 
